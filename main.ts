@@ -22,10 +22,14 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Moonlit Catch entrypoint: hand the static game and its screenshots to
-// the grader, then write the dossier summary beside them.
-const ENTRY_TITLE = 'Moonlit Catch';
-console.log(`Preparing the ${ENTRY_TITLE} dossier in ${out}`);
+// Moonlit Catch entrypoint, written for this entry: the lagoon itself
+// lives in game/ as plain static files a browser opens offline, and this
+// program's whole job is to gather that game plus its four screenshots
+// into the output folder and write the dossier summary the judge reads.
+// It installs nothing, downloads nothing, and needs no network at all.
+const ENTRY_TITLE = 'Moonlit Catch — Lanternfin Lagoon';
+const ENTRY_TAGLINE = 'Seven days, thirteen species, one dark harbour lantern.';
+console.log(`Packing ${ENTRY_TITLE} (${ENTRY_TAGLINE}) into ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
